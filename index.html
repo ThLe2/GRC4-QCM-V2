@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM Évaluation Jour 4 — TMK Performances</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; padding: 18px 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #eef7f2;
+  color: #1a1a18; line-height: 1.55; font-size: 13.5px;
+  min-height: 100vh;
+  -webkit-user-select: none; user-select: none;
+}
+input { -webkit-user-select: text; user-select: text; }
+
+.wrap { max-width: 920px; margin: 0 auto; }
+
+/* HEADER */
+.head {
+  background: #f0faf5;
+  border: 1px solid #c8dfd2;
+  border-radius: 14px;
+  padding: 16px 22px;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.head-logo { height: 50px; flex-shrink: 0; }
+.head-text { flex: 1; min-width: 0; }
+.head-tag {
+  display: inline-block; padding: 3px 10px;
+  background: #7a3b8c; color: white;
+  font-size: 9.5px; font-weight: 700; letter-spacing: .6px;
+  text-transform: uppercase; border-radius: 10px;
+  margin-bottom: 6px;
+  cursor: default; user-select: none;
+}
+.head-title {
+  font-family: Georgia, serif; font-size: 24px; font-weight: 700;
+  color: #2c7a50; margin: 0 0 4px; letter-spacing: -.3px;
+}
+.head-sub {
+  font-size: 13px; color: #5a6661; margin: 0;
+}
+
+/* IDENTITÉ */
+.identity {
+  background: white;
+  border: 1px solid #c8dfd2;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+}
+.identity-label {
+  font-size: 11px; font-weight: 700;
+  color: #5a6661; text-transform: uppercase; letter-spacing: .07em;
+  flex-shrink: 0;
+}
+.identity-input {
+  flex: 1; min-width: 180px;
+  padding: 8px 12px;
+  border: 1px solid #d8dcd6;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+}
+.identity-input:focus {
+  outline: none; border-color: #2c7a50;
+  box-shadow: 0 0 0 3px rgba(44,122,80,.08);
+}
+
+/* INTRO */
+.intro {
+  background: white;
+  border: 1px solid #d8c8e8;
+  border-left: 4px solid #7a3b8c;
+  border-radius: 10px;
+  padding: 13px 17px; margin-bottom: 22px;
+  font-size: 12.5px; color: #2a1a3a;
+  line-height: 1.6;
+}
+.intro strong { color: #5a1a7a; }
+
+/* PROGRESS */
+.progress-bar {
+  background: #f0faf5;
+  border: 1px solid #c8dfd2;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 14px;
+  position: sticky; top: 8px; z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+.progress-label {
+  font-size: 11px; font-weight: 700;
+  color: #2c7a50; text-transform: uppercase; letter-spacing: .07em;
+  flex-shrink: 0;
+}
+.progress-track {
+  flex: 1; height: 8px;
+  background: #ddefe5; border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2c7a50, #4a9a72);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.3s;
+}
+.progress-num {
+  font-family: Georgia, serif; font-weight: 700;
+  color: #2c7a50; font-size: 14px;
+  flex-shrink: 0; min-width: 50px; text-align: right;
+}
+
+/* QUESTION CARD */
+.q-card {
+  background: white;
+  border: 1px solid #c8dfd2;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.q-head {
+  background: linear-gradient(90deg, #f0faf5, #f8fcfa);
+  padding: 12px 18px;
+  border-bottom: 1px solid #e0e8e2;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.q-num {
+  background: #2c7a50; color: white;
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.q-text {
+  flex: 1; min-width: 0;
+  font-size: 14.5px; font-weight: 600; color: #1a1a18;
+  line-height: 1.5;
+  padding-top: 3px;
+}
+
+.q-options {
+  padding: 12px 18px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.opt {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 11px 14px;
+  border: 1px solid #d8dcd6;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: white;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.opt:hover:not(.locked) {
+  border-color: #2c7a50;
+  background: #f4faf7;
+}
+.opt input[type="radio"] {
+  position: absolute; opacity: 0; pointer-events: none;
+}
+.opt-marker {
+  flex-shrink: 0;
+  width: 18px; height: 18px;
+  border: 2px solid #b8c4be;
+  border-radius: 50%;
+  margin-top: 1px;
+  position: relative;
+  transition: all 0.15s;
+}
+.opt input:checked + .opt-marker {
+  border-color: #2c7a50;
+}
+.opt input:checked + .opt-marker::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #2c7a50;
+  border-radius: 50%;
+}
+.opt.selected { background: #f4faf7; border-color: #2c7a50; }
+.opt.correct {
+  background: #e8f5ed; border-color: #2c7a50;
+}
+.opt.correct .opt-marker {
+  border-color: #2c7a50;
+  background: #2c7a50;
+}
+.opt.correct .opt-marker::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.opt.incorrect {
+  background: #fdf4f3; border-color: #c44a3a;
+}
+.opt.incorrect .opt-marker {
+  border-color: #c44a3a;
+  background: #c44a3a;
+}
+.opt.incorrect .opt-marker::after {
+  content: "✗";
+  position: absolute;
+  inset: 0;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.opt.locked { cursor: default; }
+.opt-text { flex: 1; min-width: 0; }
+
+/* FEEDBACK */
+.q-feedback {
+  display: none;
+  padding: 12px 18px 16px;
+  background: #f4faf7;
+  border-top: 1px solid #c8dfd2;
+  gap: 12px;
+}
+.q-feedback.visible { display: flex; }
+.q-feedback.wrong {
+  background: #fdf4f3;
+  border-top-color: #e8b8b3;
+}
+.fb-icon {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 18px;
+  color: white;
+}
+.q-feedback .fb-icon { background: #2c7a50; }
+.q-feedback.wrong .fb-icon { background: #c44a3a; }
+.fb-content { flex: 1; min-width: 0; }
+.fb-title {
+  font-weight: 700; font-size: 13px; margin-bottom: 3px;
+}
+.q-feedback .fb-title { color: #2c7a50; }
+.q-feedback.wrong .fb-title { color: #c44a3a; }
+.fb-explication {
+  font-size: 12.5px; color: #2a3a2e; line-height: 1.55;
+  font-style: italic;
+}
+
+/* RÉSULTAT FINAL */
+.result-card {
+  display: none;
+  background: white;
+  border: 2px solid #2c7a50;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-top: 24px;
+  text-align: center;
+}
+.result-card.visible { display: block; }
+.result-title {
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 22px; color: #2c7a50;
+  margin-bottom: 16px;
+}
+.result-score {
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 56px; color: #1a4a2c;
+  margin: 14px 0 6px;
+  letter-spacing: -1px;
+}
+.result-score-sub {
+  font-size: 13px; color: #5a6661;
+  font-style: italic;
+  margin-bottom: 18px;
+}
+.result-detail {
+  display: inline-flex; align-items: center; gap: 22px;
+  background: #f4faf7;
+  padding: 11px 22px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.result-detail-item {
+  font-size: 13px; color: #2a3a2e;
+}
+.result-detail-num {
+  font-family: Georgia, serif; font-weight: 700;
+  font-size: 20px;
+}
+.result-detail-num.ok { color: #2c7a50; }
+.result-detail-num.ko { color: #c44a3a; }
+.result-comment {
+  background: #f0faf5;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 12.5px; color: #1a4a2c;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center; padding: 18px 12px 12px;
+  font-size: 10.5px; color: #888;
+}
+
+/* Reset hint (invisible normalement) */
+.reset-hint {
+  display: none;
+  position: fixed; bottom: 12px; right: 12px;
+  background: #1a4a2c; color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  z-index: 100;
+}
+
+/* État avant validation : option sélectionnée mais sans révéler correct/incorrect */
+.opt.picked {
+  background: #f0faf5;
+  border-color: #4a9a72;
+}
+.opt.picked .opt-marker {
+  border-color: #4a9a72;
+}
+.opt.picked .opt-marker::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #4a9a72;
+  border-radius: 50%;
+}
+
+/* Bouton final de validation */
+.validate-all-wrap {
+  background: white;
+  border: 2px dashed #c8dfd2;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin: 22px 0;
+  text-align: center;
+}
+.validate-all-wrap.complete {
+  border-style: solid;
+  border-color: #2c7a50;
+  background: #f0faf5;
+}
+.validate-all-info {
+  font-size: 13px; color: #5a6661;
+  margin-bottom: 14px;
+}
+.validate-all-info strong { color: #2c7a50; }
+.btn-validate-all {
+  padding: 14px 30px;
+  background: #2c7a50; color: white;
+  border: 0; border-radius: 10px;
+  font-family: inherit; font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: .4px;
+}
+.btn-validate-all:hover:not(:disabled) {
+  background: #245d3d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(44,122,80,.30);
+}
+.btn-validate-all:disabled {
+  background: #b8c4be;
+  cursor: not-allowed;
+  transform: none; box-shadow: none;
+}
+.validate-all-wrap.validated { display: none; }
+
+/* ═══════════ STYLES POUR IMPRESSION / PDF ═══════════ */
+.btn-print {
+  margin-top: 14px;
+  padding: 12px 26px;
+  background: #7a3b8c; color: white;
+  border: 0; border-radius: 10px;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: .3px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-print:hover {
+  background: #5a1a7a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(122,59,140,.30);
+}
+.print-hint {
+  font-size: 11.5px; color: #5a6661;
+  margin-top: 10px;
+  font-style: italic;
+}
+.print-hint strong { color: #2c7a50; }
+
+/* Bloc impression (mode date + identité) — visible uniquement à l'impression */
+.print-only {
+  display: none;
+}
+
+@media print {
+  body {
+    background: white !important;
+    padding: 0 !important;
+    font-size: 11pt;
+    color: #000;
+    -webkit-user-select: text !important;
+    user-select: text !important;
+  }
+  .wrap { max-width: none; padding: 8mm; }
+
+  /* Masquer ce qui n'a pas sa place dans le PDF */
+  .progress-bar,
+  .validate-all-wrap,
+  .btn-print,
+  .print-hint,
+  .reset-hint,
+  .intro,
+  .identity input { display: none !important; }
+  .head { box-shadow: none; }
+  .head-tag { background: #7a3b8c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Afficher le bloc d'impression */
+  .print-only { display: block !important; }
+
+  /* Garder les couleurs des cases QCM */
+  .q-card { page-break-inside: avoid; border: 1px solid #ccc !important; box-shadow: none; }
+  .opt.correct, .opt.incorrect, .q-feedback, .q-feedback.wrong,
+  .fb-icon, .head, .result-detail, .result-card, .head-tag {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .q-options { padding: 6pt 10pt; }
+  .opt { padding: 4pt 8pt; font-size: 10pt; }
+  .q-feedback { padding: 6pt 10pt; }
+
+  /* Score final en haut */
+  .result-card {
+    border: 2pt solid #2c7a50 !important;
+    margin-top: 6pt;
+    page-break-after: avoid;
+  }
+  .result-score { font-size: 32pt; }
+
+  /* Pagination */
+  .q-card { page-break-inside: avoid; }
+  @page { margin: 10mm; size: A4; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="head">
+    <img src="data:image/png;base64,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" alt="TMK" class="head-logo">
+    <div class="head-text">
+      <span class="head-tag" id="reset-tag">RCAD — Jour 4 · Évaluation</span>
+      <h1 class="head-title">QCM Jour 4 — Traitement des objections</h1>
+      <p class="head-sub">16 questions · /4 pts · Note la réponse définitive : pas de retour en arrière</p>
+    </div>
+  </div>
+
+  <!-- IDENTITÉ -->
+  <div class="identity">
+    <label class="identity-label">Nom :</label>
+    <input type="text" class="identity-input" id="nom" placeholder="Votre nom" oninput="onIdentityChange()">
+    <label class="identity-label">Prénom :</label>
+    <input type="text" class="identity-input" id="prenom" placeholder="Votre prénom" oninput="onIdentityChange()">
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <strong>Consignes.</strong> Cochez une réponse pour chacune des 16 questions. Vous pouvez modifier vos choix librement <strong>tant que vous n'avez pas cliqué sur « Valider mes réponses »</strong>. Aucune correction ne s'affiche pendant le QCM. Une fois validé, toutes les corrections apparaissent et le score final (sur <strong>/4 pts</strong>) est calculé.
+  </div>
+
+  <!-- PROGRESSION -->
+  <div class="progress-bar">
+    <div class="progress-label">Progression</div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-num" id="progress-num">0 / 16</div>
+  </div>
+
+  
+  <div class="q-card" id="q-card-1">
+    <div class="q-head">
+      <div class="q-num">Q1</div>
+      <div class="q-text">Quelles sont les 4 étapes de la méthode ACCR dans l'ordre ?</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-1-0">
+          <input type="radio" name="q1" value="0" onchange="onAnswer(1,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Accueillir, Comprendre, Convaincre, Répondre</span>
+        </label>
+        <label class="opt" id="opt-1-1">
+          <input type="radio" name="q1" value="1" onchange="onAnswer(1,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Accepter, Creuser, Comprendre, Répondre</span>
+        </label>
+        <label class="opt" id="opt-1-2">
+          <input type="radio" name="q1" value="2" onchange="onAnswer(1,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Argumenter, Creuser, Convaincre, Répondre</span>
+        </label>
+        <label class="opt" id="opt-1-3">
+          <input type="radio" name="q1" value="3" onchange="onAnswer(1,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Accepter, Comprendre, Creuser, Répondre</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-1">
+      <div class="fb-icon" id="fb-icon-1"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-1"></div>
+        <div class="fb-explication">ACCR = Accepter (calme/sérénité) → Creuser (questions pour cibler) → Comprendre (reformuler) → Répondre (clarté + assertivité).</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-2">
+    <div class="q-head">
+      <div class="q-num">Q2</div>
+      <div class="q-text">Une objection commerciale est toujours une attaque personnelle envers le téléconseiller.</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-2-0">
+          <input type="radio" name="q2" value="0" onchange="onAnswer(2,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Vrai</span>
+        </label>
+        <label class="opt" id="opt-2-1">
+          <input type="radio" name="q2" value="1" onchange="onAnswer(2,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Faux</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-2">
+      <div class="fb-icon" id="fb-icon-2"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-2"></div>
+        <div class="fb-explication">FAUX. L'objection est avant tout une preuve d'intérêt : sans intérêt, le client aurait raccroché. C'est une perche tendue pour consolider la relation.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-3">
+    <div class="q-head">
+      <div class="q-num">Q3</div>
+      <div class="q-text">Une objection client est principalement…</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-3-0">
+          <input type="radio" name="q3" value="0" onchange="onAnswer(3,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Un mur infranchissable</span>
+        </label>
+        <label class="opt" id="opt-3-1">
+          <input type="radio" name="q3" value="1" onchange="onAnswer(3,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Une preuve d'intérêt et un feu vert pour le dialogue</span>
+        </label>
+        <label class="opt" id="opt-3-2">
+          <input type="radio" name="q3" value="2" onchange="onAnswer(3,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Une fin de conversation polie</span>
+        </label>
+        <label class="opt" id="opt-3-3">
+          <input type="radio" name="q3" value="3" onchange="onAnswer(3,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Un signe que le client ne respecte pas le téléconseiller</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-3">
+      <div class="fb-icon" id="fb-icon-3"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-3"></div>
+        <div class="fb-explication">Le client qui formule une objection vous considère comme compétent, fiable, capable de répondre. Le dialogue est grand ouvert.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-4">
+    <div class="q-head">
+      <div class="q-num">Q4</div>
+      <div class="q-text">À quelle étape de l'appel entrant se situe le traitement des objections ?</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-4-0">
+          <input type="radio" name="q4" value="0" onchange="onAnswer(4,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Avant l'identification du client</span>
+        </label>
+        <label class="opt" id="opt-4-1">
+          <input type="radio" name="q4" value="1" onchange="onAnswer(4,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Tout au début, dès l'accueil</span>
+        </label>
+        <label class="opt" id="opt-4-2">
+          <input type="radio" name="q4" value="2" onchange="onAnswer(4,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Entre la proposition de vente additionnelle et l'obtention de la validation</span>
+        </label>
+        <label class="opt" id="opt-4-3">
+          <input type="radio" name="q4" value="3" onchange="onAnswer(4,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Juste avant la prise de congé</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-4">
+      <div class="fb-icon" id="fb-icon-4"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-4"></div>
+        <div class="fb-explication">Étape 7 sur 11 : c'est juste après la proposition de VA que les freins du client remontent à la surface. Les traiter avant la validation augmente la transformation.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-5">
+    <div class="q-head">
+      <div class="q-num">Q5</div>
+      <div class="q-text">Selon le décryptage : combien environ % des objections sont RÉFUTABLES ?</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-5-0">
+          <input type="radio" name="q5" value="0" onchange="onAnswer(5,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">5 %</span>
+        </label>
+        <label class="opt" id="opt-5-1">
+          <input type="radio" name="q5" value="1" onchange="onAnswer(5,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">25 %</span>
+        </label>
+        <label class="opt" id="opt-5-2">
+          <input type="radio" name="q5" value="2" onchange="onAnswer(5,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">50 %</span>
+        </label>
+        <label class="opt" id="opt-5-3">
+          <input type="radio" name="q5" value="3" onchange="onAnswer(5,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">95 %</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-5">
+      <div class="fb-icon" id="fb-icon-5"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-5"></div>
+        <div class="fb-explication">95 % des objections sont des malentendus ou un manque d'information — pas des portes qui claquent. Une broutille qu'on dissipe facilement avec de l'écoute.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-6">
+    <div class="q-head">
+      <div class="q-num">Q6</div>
+      <div class="q-text">Quelle est la PREMIÈRE chose à faire face à une objection ?</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-6-0">
+          <input type="radio" name="q6" value="0" onchange="onAnswer(6,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Argumenter immédiatement avec ses meilleurs arguments</span>
+        </label>
+        <label class="opt" id="opt-6-1">
+          <input type="radio" name="q6" value="1" onchange="onAnswer(6,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Écouter et accepter sans contester</span>
+        </label>
+        <label class="opt" id="opt-6-2">
+          <input type="radio" name="q6" value="2" onchange="onAnswer(6,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Proposer une remise commerciale</span>
+        </label>
+        <label class="opt" id="opt-6-3">
+          <input type="radio" name="q6" value="3" onchange="onAnswer(6,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Insister sur les avantages déjà présentés</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-6">
+      <div class="fb-icon" id="fb-icon-6"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-6"></div>
+        <div class="fb-explication">Le silence attentif est l'arme la plus puissante. Résistez à l'envie de ping-pong verbal. Ne parlez PAS d'abord.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-7">
+    <div class="q-head">
+      <div class="q-num">Q7</div>
+      <div class="q-text">Dans l'étape « Accepter » d'ACCR, quel comportement est à éviter absolument ?</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-7-0">
+          <input type="radio" name="q7" value="0" onchange="onAnswer(7,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Le calme et la sérénité</span>
+        </label>
+        <label class="opt" id="opt-7-1">
+          <input type="radio" name="q7" value="1" onchange="onAnswer(7,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Le respect authentique</span>
+        </label>
+        <label class="opt" id="opt-7-2">
+          <input type="radio" name="q7" value="2" onchange="onAnswer(7,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">L'ironie ou le sarcasme</span>
+        </label>
+        <label class="opt" id="opt-7-3">
+          <input type="radio" name="q7" value="3" onchange="onAnswer(7,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Aller dans le sens du client</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-7">
+      <div class="fb-icon" id="fb-icon-7"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-7"></div>
+        <div class="fb-explication">L'ironie tue tout : la cliente sent immédiatement le faux. Il faut une authenticité totale, un calme absolu, et un respect sincère.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-8">
+    <div class="q-head">
+      <div class="q-num">Q8</div>
+      <div class="q-text">Que signifie l'acronyme C.A.B.P. utilisé dans l'argumentation ?</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-8-0">
+          <input type="radio" name="q8" value="0" onchange="onAnswer(8,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Caractéristiques, Avantages, Bénéfices, Preuves</span>
+        </label>
+        <label class="opt" id="opt-8-1">
+          <input type="radio" name="q8" value="1" onchange="onAnswer(8,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Caractéristiques, Arguments, Bénéfices, Prix</span>
+        </label>
+        <label class="opt" id="opt-8-2">
+          <input type="radio" name="q8" value="2" onchange="onAnswer(8,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Caractéristiques, Acceptation, Bienveillance, Prise de congé</span>
+        </label>
+        <label class="opt" id="opt-8-3">
+          <input type="radio" name="q8" value="3" onchange="onAnswer(8,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Commerce, Argumentaire, Besoin, Proposition</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-8">
+      <div class="fb-icon" id="fb-icon-8"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-8"></div>
+        <div class="fb-explication">CABP = Caractéristiques (factuel) → Avantages (à quoi ça sert) → Bénéfices (ce que le client gagne) → Preuves (ce qui rend crédible).</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-9">
+    <div class="q-head">
+      <div class="q-num">Q9</div>
+      <div class="q-text">Une reformulation typique commence souvent par :</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-9-0">
+          <input type="radio" name="q9" value="0" onchange="onAnswer(9,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Vous avez tort de penser que… »</span>
+        </label>
+        <label class="opt" id="opt-9-1">
+          <input type="radio" name="q9" value="1" onchange="onAnswer(9,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Si je comprends bien… » ou « Si je vous entends bien… »</span>
+        </label>
+        <label class="opt" id="opt-9-2">
+          <input type="radio" name="q9" value="2" onchange="onAnswer(9,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Mais en fait… »</span>
+        </label>
+        <label class="opt" id="opt-9-3">
+          <input type="radio" name="q9" value="3" onchange="onAnswer(9,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Vous savez bien que… »</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-9">
+      <div class="fb-icon" id="fb-icon-9"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-9"></div>
+        <div class="fb-explication">Ces amorces prouvent qu'on a écouté et qu'on vérifie sa compréhension — c'est la clé de l'étape « Comprendre » d'ACCR.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-10">
+    <div class="q-head">
+      <div class="q-num">Q10</div>
+      <div class="q-text">Une objection IRRÉFUTABLE est…</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-10-0">
+          <input type="radio" name="q10" value="0" onchange="onAnswer(10,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Un simple malentendu qu'on peut clarifier</span>
+        </label>
+        <label class="opt" id="opt-10-1">
+          <input type="radio" name="q10" value="1" onchange="onAnswer(10,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Un fait réel (limite technique, inconvénient avéré) qu'il faut accepter et compenser</span>
+        </label>
+        <label class="opt" id="opt-10-2">
+          <input type="radio" name="q10" value="2" onchange="onAnswer(10,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Une plaisanterie du client</span>
+        </label>
+        <label class="opt" id="opt-10-3">
+          <input type="radio" name="q10" value="3" onchange="onAnswer(10,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Une politesse pour clore l'échange vite</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-10">
+      <div class="fb-icon" id="fb-icon-10"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-10"></div>
+        <div class="fb-explication">Face à un irréfutable, s'acharner à convaincre, c'est jeter son énergie. On accepte honnêtement, et on compense par d'autres atouts.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-11">
+    <div class="q-head">
+      <div class="q-num">Q11</div>
+      <div class="q-text">Face à « Je n'ai pas la clientèle pour ce genre de produit », quelle question est la plus pertinente pour creuser ?</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-11-0">
+          <input type="radio" name="q11" value="0" onchange="onAnswer(11,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Quel est votre numéro de SIRET ? »</span>
+        </label>
+        <label class="opt" id="opt-11-1">
+          <input type="radio" name="q11" value="1" onchange="onAnswer(11,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Avez-vous déjà eu des demandes spontanées pour ce type de produits ? »</span>
+        </label>
+        <label class="opt" id="opt-11-2">
+          <input type="radio" name="q11" value="2" onchange="onAnswer(11,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Combien de chiffre d'affaires réalisez-vous ? »</span>
+        </label>
+        <label class="opt" id="opt-11-3">
+          <input type="radio" name="q11" value="3" onchange="onAnswer(11,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Quand pouvez-vous me recevoir ? »</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-11">
+      <div class="fb-icon" id="fb-icon-11"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-11"></div>
+        <div class="fb-explication">Cette objection contient souvent une perception non vérifiée. Demander s'il y a eu des demandes spontanées remet la décision sur des faits, pas sur un ressenti.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-12">
+    <div class="q-head">
+      <div class="q-num">Q12</div>
+      <div class="q-text">Face à « C'est trop cher », la meilleure stratégie est :</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-12-0">
+          <input type="radio" name="q12" value="0" onchange="onAnswer(12,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Baisser immédiatement le prix</span>
+        </label>
+        <label class="opt" id="opt-12-1">
+          <input type="radio" name="q12" value="1" onchange="onAnswer(12,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Insister en répondant « Mais non, ce n'est pas cher »</span>
+        </label>
+        <label class="opt" id="opt-12-2">
+          <input type="radio" name="q12" value="2" onchange="onAnswer(12,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Reformuler, creuser, et démontrer la valeur (retour sur investissement)</span>
+        </label>
+        <label class="opt" id="opt-12-3">
+          <input type="radio" name="q12" value="3" onchange="onAnswer(12,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Mettre fin à l'appel poliment</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-12">
+      <div class="fb-icon" id="fb-icon-12"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-12"></div>
+        <div class="fb-explication">L'objection prix cache rarement uniquement le prix. C'est souvent un manque de visibilité sur le retour sur investissement ou un budget mal positionné.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-13">
+    <div class="q-head">
+      <div class="q-num">Q13</div>
+      <div class="q-text">Sans assertivité dans la réponse finale (étape « Répondre » d'ACCR) :</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-13-0">
+          <input type="radio" name="q13" value="0" onchange="onAnswer(13,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">L'objection est mieux traitée car on reste humble</span>
+        </label>
+        <label class="opt" id="opt-13-1">
+          <input type="radio" name="q13" value="1" onchange="onAnswer(13,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Le client se sent plus rassuré par la modestie</span>
+        </label>
+        <label class="opt" id="opt-13-2">
+          <input type="radio" name="q13" value="2" onchange="onAnswer(13,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Tout le travail d'empathie s'effondre, le client ne valide pas</span>
+        </label>
+        <label class="opt" id="opt-13-3">
+          <input type="radio" name="q13" value="3" onchange="onAnswer(13,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Le client achète plus vite parce qu'il y a moins de pression</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-13">
+      <div class="fb-icon" id="fb-icon-13"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-13"></div>
+        <div class="fb-explication">L'assertivité = s'affirmer avec une confiance inébranlable, sans agressivité mais sans faiblesse. C'est la solidité finale qui rassure définitivement.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-14">
+    <div class="q-head">
+      <div class="q-num">Q14</div>
+      <div class="q-text">L'écoute active repose sur 3 piliers fondamentaux :</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-14-0">
+          <input type="radio" name="q14" value="0" onchange="onAnswer(14,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Parler, Conseiller, Convaincre</span>
+        </label>
+        <label class="opt" id="opt-14-1">
+          <input type="radio" name="q14" value="1" onchange="onAnswer(14,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Questionnement, Reformulation, Empathie</span>
+        </label>
+        <label class="opt" id="opt-14-2">
+          <input type="radio" name="q14" value="2" onchange="onAnswer(14,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Information, Persuasion, Engagement</span>
+        </label>
+        <label class="opt" id="opt-14-3">
+          <input type="radio" name="q14" value="3" onchange="onAnswer(14,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">Vente, Service, Fidélisation</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-14">
+      <div class="fb-icon" id="fb-icon-14"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-14"></div>
+        <div class="fb-explication">Q + R + E. Questionner pour cerner, Reformuler pour valider la compréhension, Empathie pour accueillir l'émotion.</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-15">
+    <div class="q-head">
+      <div class="q-num">Q15</div>
+      <div class="q-text">Parmi ces formulations, laquelle est une QUESTION OUVERTE ?</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-15-0">
+          <input type="radio" name="q15" value="0" onchange="onAnswer(15,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Êtes-vous satisfait de votre offre actuelle ? »</span>
+        </label>
+        <label class="opt" id="opt-15-1">
+          <input type="radio" name="q15" value="1" onchange="onAnswer(15,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Préférez-vous le forfait A ou le forfait B ? »</span>
+        </label>
+        <label class="opt" id="opt-15-2">
+          <input type="radio" name="q15" value="2" onchange="onAnswer(15,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Qu'est-ce qui vous importe le plus dans votre choix ? »</span>
+        </label>
+        <label class="opt" id="opt-15-3">
+          <input type="radio" name="q15" value="3" onchange="onAnswer(15,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Avez-vous déjà testé ce produit ? »</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-15">
+      <div class="fb-icon" id="fb-icon-15"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-15"></div>
+        <div class="fb-explication">Les questions ouvertes (Qu'est-ce que / Comment / Pourquoi) laissent le client développer librement, contrairement aux fermées qui n'attendent qu'un « oui/non ».</div>
+      </div>
+    </div>
+  </div>
+  <div class="q-card" id="q-card-16">
+    <div class="q-head">
+      <div class="q-num">Q16</div>
+      <div class="q-text">Pour valider qu'on a bien compris l'objection, on termine sa reformulation par :</div>
+    </div>
+    <div class="q-options">
+      
+        <label class="opt" id="opt-16-0">
+          <input type="radio" name="q16" value="0" onchange="onAnswer(16,0)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Voilà ! »</span>
+        </label>
+        <label class="opt" id="opt-16-1">
+          <input type="radio" name="q16" value="1" onchange="onAnswer(16,1)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« C'est mieux comme ça ? »</span>
+        </label>
+        <label class="opt" id="opt-16-2">
+          <input type="radio" name="q16" value="2" onchange="onAnswer(16,2)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« C'est bien ça ? »</span>
+        </label>
+        <label class="opt" id="opt-16-3">
+          <input type="radio" name="q16" value="3" onchange="onAnswer(16,3)">
+          <span class="opt-marker"></span>
+          <span class="opt-text">« Vous voyez où je veux en venir ? »</span>
+        </label>
+    </div>
+    <div class="q-feedback" id="fb-16">
+      <div class="fb-icon" id="fb-icon-16"></div>
+      <div class="fb-content">
+        <div class="fb-title" id="fb-title-16"></div>
+        <div class="fb-explication">« C'est bien ça ? » invite le client à confirmer ou à nuancer — ce qui permet d'ajuster avant de répondre, et lui montre qu'on s'intéresse vraiment à SA situation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOUTON VALIDATION FINALE -->
+  <div class="validate-all-wrap" id="validate-all-wrap">
+    <div class="validate-all-info" id="validate-all-info">
+      Répondez à toutes les questions avant de valider.<br>
+      <strong>Aucune correction ne sera révélée tant que vous n'aurez pas cliqué sur le bouton ci-dessous.</strong>
+    </div>
+    <button class="btn-validate-all" id="btn-validate-all" disabled onclick="validateAll()">
+      Valider mes réponses
+    </button>
+  </div>
+
+  <!-- BLOC IMPRESSION : visible uniquement dans le PDF -->
+  <div class="print-only" id="print-header" style="margin-bottom:14px;padding:12px 16px;border:1px solid #2c7a50;border-radius:8px;background:#f4faf7">
+    <div style="font-size:11pt;font-weight:700;color:#2c7a50;margin-bottom:4px">BILAN D'ÉVALUATION QCM — Jour 4</div>
+    <div style="font-size:10pt;color:#1a1a18">
+      <strong>Stagiaire :</strong> <span id="print-name">—</span> &nbsp;·&nbsp;
+      <strong>Date :</strong> <span id="print-date">—</span>
+    </div>
+  </div>
+
+  <!-- RÉSULTAT FINAL -->
+  <div class="result-card" id="result">
+    <div class="result-title">✓ QCM terminé</div>
+    <div class="result-score" id="result-score">— / 4</div>
+    <div class="result-score-sub" id="result-sub">Sur un total de 16 questions</div>
+    <div class="result-detail">
+      <div class="result-detail-item">
+        <div class="result-detail-num ok" id="result-ok">0</div>
+        Bonnes réponses
+      </div>
+      <div class="result-detail-item">
+        <div class="result-detail-num ko" id="result-ko">0</div>
+        Mauvaises réponses
+      </div>
+    </div>
+    <div class="result-comment" id="result-comment"></div>
+
+    <!-- Bouton de téléchargement PDF -->
+    <button class="btn-print" onclick="downloadPDF()">📄  Télécharger mon bilan PDF</button>
+    <div class="print-hint">
+      Dans la boîte de dialogue qui s'ouvre, choisissez <strong>« Enregistrer au format PDF »</strong> comme destination, puis transmettez le fichier à votre formateur.
+    </div>
+  </div>
+
+  <div class="footer">
+    TMK Performances — Évaluation QCM · Jour 4
+  </div>
+
+</div>
+
+<div class="reset-hint" id="reset-hint">Données réinitialisées ↻</div>
+
+<script>
+const TOTAL_QUESTIONS = 16;
+const STORAGE_KEY = 'tmk_qcm_jour4_state';
+
+const CORRECT_ANSWERS = {1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 1, 7: 2, 8: 0, 9: 1, 10: 1, 11: 1, 12: 2, 13: 2, 14: 1, 15: 2, 16: 2};
+
+// État (chargé depuis localStorage si présent)
+let state = {
+  identity: { nom: '', prenom: '' },
+  answers: {},   // {qid: selectedIdx}
+  validated: false,
+};
+
+// ────────────────── PERSISTENCE ──────────────────
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch(e) { console.error('saveState', e); }
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch(e) { console.error('loadState', e); }
+}
+function resetState() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  state = { identity: { nom: '', prenom: '' }, answers: {}, validated: false };
+  location.reload();
+}
+
+// ────────────────── IDENTITÉ ──────────────────
+function onIdentityChange() {
+  state.identity.nom = document.getElementById('nom').value;
+  state.identity.prenom = document.getElementById('prenom').value;
+  saveState();
+}
+
+// ────────────────── SÉLECTION (avant validation) ──────────────────
+function onAnswer(qid, idx) {
+  if (state.validated) return; // Une fois validé, plus rien ne bouge
+
+  state.answers[qid] = idx;
+
+  // Mettre à jour le style visuel : option "picked" sans révéler correct/incorrect
+  for (let i = 0; i < 10; i++) {
+    const opt = document.getElementById('opt-' + qid + '-' + i);
+    if (!opt) continue;
+    opt.classList.remove('picked');
+  }
+  const selectedOpt = document.getElementById('opt-' + qid + '-' + idx);
+  if (selectedOpt) selectedOpt.classList.add('picked');
+
+  saveState();
+  updateProgress();
+}
+
+// ────────────────── PROGRESSION ──────────────────
+function updateProgress() {
+  const answered = Object.keys(state.answers).length;
+  const pct = (answered / TOTAL_QUESTIONS) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-num').textContent = answered + ' / ' + TOTAL_QUESTIONS;
+
+  // Bouton de validation : activé seulement si toutes les réponses sont là
+  const btn = document.getElementById('btn-validate-all');
+  const wrap = document.getElementById('validate-all-wrap');
+  const info = document.getElementById('validate-all-info');
+
+  if (state.validated) {
+    // Déjà validé : on cache le bloc
+    wrap.classList.add('validated');
+    return;
+  }
+
+  if (answered === TOTAL_QUESTIONS) {
+    btn.disabled = false;
+    wrap.classList.add('complete');
+    info.innerHTML = "Vous avez répondu aux 16 questions. <strong>Une fois validé, les corrections seront révélées et vous ne pourrez plus modifier vos réponses.</strong>";
+  } else {
+    btn.disabled = true;
+    wrap.classList.remove('complete');
+    info.innerHTML = "Répondez à toutes les questions avant de valider. <strong>Il reste " + (TOTAL_QUESTIONS - answered) + " question" + (TOTAL_QUESTIONS - answered > 1 ? 's' : '') + ".</strong>";
+  }
+}
+
+// ────────────────── VALIDATION FINALE ──────────────────
+function validateAll() {
+  if (state.validated) return;
+  if (Object.keys(state.answers).length !== TOTAL_QUESTIONS) return;
+
+  state.validated = true;
+  saveState();
+
+  // Révéler toutes les corrections
+  for (const qid in state.answers) {
+    const idx = state.answers[qid];
+    revealQuestionCorrection(parseInt(qid), idx);
+  }
+
+  // Cacher le bouton de validation
+  document.getElementById('validate-all-wrap').classList.add('validated');
+
+  // Afficher le résultat final
+  showResult();
+}
+
+function revealQuestionCorrection(qid, idx) {
+  const correctIdx = CORRECT_ANSWERS[qid];
+  const isCorrect = (idx === correctIdx);
+
+  // Verrouiller toutes les options + appliquer les styles correct/incorrect
+  for (let i = 0; i < 10; i++) {
+    const opt = document.getElementById('opt-' + qid + '-' + i);
+    if (!opt) continue;
+    opt.classList.add('locked');
+    opt.classList.remove('picked');
+    if (i === correctIdx) opt.classList.add('correct');
+    else if (i === idx) opt.classList.add('incorrect');
+  }
+
+  // Afficher le feedback
+  const fb = document.getElementById('fb-' + qid);
+  const fbIcon = document.getElementById('fb-icon-' + qid);
+  const fbTitle = document.getElementById('fb-title-' + qid);
+  if (isCorrect) {
+    fbIcon.textContent = '✓';
+    fbTitle.textContent = 'Bonne réponse';
+    fb.classList.remove('wrong');
+  } else {
+    fbIcon.textContent = '✗';
+    fbTitle.textContent = 'Mauvaise réponse';
+    fb.classList.add('wrong');
+  }
+  fb.classList.add('visible');
+}
+
+function showResult() {
+  let ok = 0;
+  for (const qid in state.answers) {
+    if (state.answers[qid] === CORRECT_ANSWERS[qid]) ok++;
+  }
+  const ko = TOTAL_QUESTIONS - ok;
+  const score = (ok * 0.25).toFixed(2).replace('.00', '').replace('.', ',');
+
+  document.getElementById('result-score').textContent = score + ' / 4';
+  document.getElementById('result-ok').textContent = ok;
+  document.getElementById('result-ko').textContent = ko;
+
+  let comment;
+  if (ok >= 14) comment = "Excellente maîtrise des notions du jour. Vous êtes prêt(e) pour la mise en pratique téléphonique.";
+  else if (ok >= 11) comment = "Bonne maîtrise globale. Revoyez les questions que vous avez ratées avant la simulation.";
+  else if (ok >= 8) comment = "Acquis partiels. Reprenez les notions clés (ACCR, écoute active) avant la mise en pratique.";
+  else comment = "Notions à consolider. Reprenez l'ensemble du module avant de poursuivre.";
+  document.getElementById('result-comment').textContent = comment;
+
+  document.getElementById('result').classList.add('visible');
+  setTimeout(() => {
+    document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
+  }, 250);
+}
+
+// ────────────────── RESTAURATION ──────────────────
+function restoreUI() {
+  // Identité
+  if (state.identity.nom) document.getElementById('nom').value = state.identity.nom;
+  if (state.identity.prenom) document.getElementById('prenom').value = state.identity.prenom;
+
+  // Réponses (réappliquer la sélection)
+  for (const qid in state.answers) {
+    const idx = state.answers[qid];
+    const radio = document.querySelector('input[name="q' + qid + '"][value="' + idx + '"]');
+    if (radio) radio.checked = true;
+    if (!state.validated) {
+      // Mode sélection : option "picked"
+      const opt = document.getElementById('opt-' + qid + '-' + idx);
+      if (opt) opt.classList.add('picked');
+    }
+  }
+
+  // Si déjà validé : révéler toutes les corrections
+  if (state.validated && Object.keys(state.answers).length === TOTAL_QUESTIONS) {
+    for (const qid in state.answers) {
+      revealQuestionCorrection(parseInt(qid), state.answers[qid]);
+    }
+    showResult();
+    document.getElementById('validate-all-wrap').classList.add('validated');
+  }
+
+  updateProgress();
+}
+
+// ────────────────── EXPORT PDF (via print dialog) ──────────────────
+function downloadPDF() {
+  // Pré-remplit le bloc d'impression avec identité + date
+  const nom = (state.identity.nom || '').trim();
+  const prenom = (state.identity.prenom || '').trim();
+  const fullName = (nom || prenom) ? (nom + ' ' + prenom).trim() : '— non renseigné —';
+
+  const d = new Date();
+  const dateStr = d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+  document.getElementById('print-name').textContent = fullName;
+  document.getElementById('print-date').textContent = dateStr;
+
+  // Définit le titre (qui devient le nom de fichier suggéré par le navigateur)
+  const originalTitle = document.title;
+  const safeName = (nom || 'NOM').replace(/[^a-zA-Z0-9]/g, '_');
+  const safePrenom = (prenom || 'Prenom').replace(/[^a-zA-Z0-9]/g, '_');
+  document.title = 'Bilan_QCM_J4_' + safeName + '_' + safePrenom;
+
+  // Lance l'impression
+  window.print();
+
+  // Restaure le titre après
+  setTimeout(() => { document.title = originalTitle; }, 1500);
+}
+
+// ────────────────── RESET (triple-clic formateur) ──────────────────
+let clickCount = 0;
+let clickTimer = null;
+document.getElementById('reset-tag').addEventListener('click', () => {
+  clickCount++;
+  if (clickTimer) clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => clickCount = 0, 800);
+  if (clickCount >= 3) {
+    if (confirm('⚠ Réinitialiser le QCM ? Toutes les réponses seront effacées.')) {
+      const hint = document.getElementById('reset-hint');
+      hint.style.display = 'block';
+      setTimeout(() => resetState(), 500);
+    }
+    clickCount = 0;
+  }
+});
+
+// ────────────────── INIT ──────────────────
+loadState();
+restoreUI();
+
+// Anti-copy
+document.addEventListener('copy', e => {
+  if (!e.target.matches('input')) e.preventDefault();
+});
+</script>
+</body>
+</html>
